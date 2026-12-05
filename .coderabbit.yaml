@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Place at the repository root (d:\Portfolio\Fintech\.coderabbit.yaml)
+language: en-US
+
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - main
+
+  path_filters:
+    - "!**/node_modules/**"
+    - "!**/.next/**"
+    - "!**/.venv/**"
+    - "!**/__pycache__/**"
+    - "!**/*.lock"
+    - "!frontend/public/**"
+
+  path_instructions:
+    - path: "backend/app/routers/**"
+      instructions: |
+        Every endpoint must declare an explicit role dependency (AGENT, L1_MGR, L2_MGR, EXEC).
+        Flag any endpoint that trusts role, user id or agent_id from the request body.
+        Flag any query returning cases without scope filtering by role/team/assignment (IDOR risk).
+        Admin and demo endpoints (demo-reset, config, simulate-next-day) must be least-privilege
+        and should be disabled outside demo mode.
+
+    - path: "backend/app/security.py"
+      instructions: |
+        Audit log must stay append-only with a SHA-256 hash chain (prev_hash -> row_hash).
+        Hash input must be canonical (stable key order). Flag races that could fork the chain.
+        Secrets must come from environment and fail fast if missing or still set to placeholders.
+        Compare signatures with hmac.compare_digest, never ==.
+
+    - path: "backend/app/routers/payments*.py"
+      instructions: |
+        A case may become PAID or CLOSED only inside the webhook confirmation path, after HMAC
+        verification. Check idempotency (unique gateway_txn_id / event id), row locking around
+        confirmation, amount matching, partial payments, and that money uses Decimal/NUMERIC not float.
+        Duplicate webhooks must never double-post.
+
+    - path: "backend/app/**/compliance*.py"
+      instructions: |
+        Quiet hours (08:00-19:00 IST permitted) and frequency caps must be enforced in one choke
+        point used by every send path. Flag direct datetime.now() calls; the injectable clock or
+        simulated_hour_override must be used. Blocked attempts must write nudges.blocked_reason and an audit row.
+
+    - path: "backend/app/models.py"
+      instructions: |
+        Check unique constraints (account_no, gateway_txn_id, client UUID primary keys), indexes
+        on frequent filters (assigned_agent_id, pincode, dpd_bucket), and that PII columns
+        (phone) are encrypted at rest.
+
+    - path: "backend/app/schemas.py"
+      instructions: |
+        Validate all inputs: positive amounts, non-past promised_date, bounded strings, enum values.
+        Flag fields that let clients set server-controlled state (status, payment status, risk_score).
+
+    - path: "backend/tests/**"
+      instructions: |
+        Tests must be order-independent (reset state), cover failure paths (bad signature, wrong role,
+        duplicate submissions), and use boundary values for time rules (07:59/08:00/18:59/19:00).
+        Flag tests that only assert status 200 without checking resulting state.
+
+    - path: "frontend/src/lib/offlineDb.ts"
+      instructions: |
+        Offline queue must use client-generated UUIDs for every mutation and be safe to replay.
+        Flag any path that drops queued items silently on error. Cache must be cleared on logout.
+        Do not store full phone numbers or tokens in plain text in IndexedDB.
+
+    - path: "frontend/src/components/**"
+      instructions: |
+        Never render user-provided note text with dangerouslySetInnerHTML (XSS).
+        Check loading, empty, error and offline states. Interactive controls need a 48px tap target
+        and aria-labels on icon-only buttons. Phone numbers must display masked unless the role allows reveal.
+
+    - path: "frontend/src/lib/types.ts"
+      instructions: |
+        Types must match backend schemas. Flag drift in field names, enums (roles, case status,
+        payment status) and nullable fields.
+
+    - path: "docker-compose.yml"
+      instructions: |
+        No real secrets inline; use env_file or variables from .env. Postgres must not be exposed
+        publicly outside local development.
+
+    - path: ".env.example"
+      instructions: |
+        Placeholders only. Flag duplicate names for the same setting (e.g. ENCRYPTION_KEY vs
+        RECOVERIQ_ENCRYPTION_KEY, DATABASE_URL vs RECOVERIQ_DATABASE_URL) so only one is read by the code.
+
+  tools:
+    ruff:
+      enabled: true
+    eslint:
+      enabled: true
+    gitleaks:
+      enabled: true
+    hadolint:
+      enabled: true
+    markdownlint:
+      enabled: false
+
+chat:
+  auto_reply: true

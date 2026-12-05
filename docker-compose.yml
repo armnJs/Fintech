@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: recoveriq-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-recoveriq}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-recoveriq}
+      POSTGRES_DB: ${POSTGRES_DB:-recoveriq}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/db/postgres_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-recoveriq} -d ${POSTGRES_DB:-recoveriq}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: recoveriq-backend
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://recoveriq:recoveriq@postgres:5432/recoveriq}
+      RECOVERIQ_DATABASE_URL: ${RECOVERIQ_DATABASE_URL:-postgresql+psycopg://recoveriq:recoveriq@postgres:5432/recoveriq}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: recoveriq-frontend
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

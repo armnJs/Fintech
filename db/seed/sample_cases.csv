@@ -1,0 +1,21 @@
+account_no,borrower_name,phone,city,state,pincode,outstanding_amount,emi_amount,missed_emis,dpd
+LN-1001,Aarav Sharma,9820112233,Mumbai,Maharashtra,400001,145000,7250,3,92
+LN-1002,Priya Nair,9820223344,Mumbai,Maharashtra,400050,62000,3100,1,18
+LN-1003,Rohan Deshmukh,9822334455,Pune,Maharashtra,411001,210000,10500,4,115
+LN-1004,Sneha Kulkarni,9822445566,Pune,Maharashtra,411038,48000,2400,1,12
+LN-1005,Vikram Rao,9845011223,Bengaluru,Karnataka,560001,175000,8750,3,84
+LN-1006,Ananya Hegde,9845022334,Bengaluru,Karnataka,560034,39000,1950,1,21
+LN-1007,Karthik Iyer,9840112233,Chennai,Tamil Nadu,600001,128000,6400,2,65
+LN-1008,Divya Krishnan,9840223344,Chennai,Tamil Nadu,600028,54000,2700,1,14
+LN-1009,Siddharth Joshi,9820334455,Mumbai,Maharashtra,400076,95000,4750,2,45
+LN-1010,Meera Menon,9845033445,Bengaluru,Karnataka,560078,192000,9600,3,98
+LN-1011,Arjun Patil,9822556677,Pune,Maharashtra,411014,76000,3800,2,52
+LN-1012,Neha Verma,9820445566,Mumbai,Maharashtra,400012,33000,1650,1,9
+LN-1013,Pranav Shetty,9845044556,Bengaluru,Karnataka,560102,160000,8000,3,74
+LN-1014,Lakshmi Subramanian,9840334455,Chennai,Tamil Nadu,600040,84000,4200,2,38
+LN-1015,Aditya Gokhale,9822667788,Pune,Maharashtra,411004,240000,12000,4,122
+LN-1016,Kavya Bhat,9845055667,Bengaluru,Karnataka,560011,45000,2250,1,25
+LN-1017,Suresh Sundaram,9840445566,Chennai,Tamil Nadu,600017,112000,5600,2,58
+LN-1018,Pooja Sawant,9820556677,Mumbai,Maharashtra,400022,68000,3400,2,41
+LN-1019,Rahul Chavan,9822778899,Pune,Maharashtra,411028,155000,7750,3,69
+LN-1001,Aarav Sharma,9820112233,Mumbai,Maharashtra,400001,145000,7250,3,92

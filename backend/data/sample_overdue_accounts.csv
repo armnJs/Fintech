@@ -1,0 +1,22 @@
+account_no,borrower_name,phone,city,state,pincode,loan_type,dpd,missed_emis,emi_amount,overdue_amount
+LN-CSV-2001,Aarav Deshpande,+919820100201,Mumbai,Maharashtra,400001,MSME Working Capital,92,4,15000,60000
+LN-CSV-2002,Bhavna Nair,+919845100202,Bengaluru,Karnataka,560001,Personal Loan,15,1,6500,6500
+LN-CSV-2003,Chetan Joshi,+919821100203,Mumbai,Maharashtra,400050,Two-Wheeler Loan,65,3,3800,11400
+LN-CSV-2004,Divya Subramanian,+919840100204,Chennai,Tamil Nadu,600001,Consumer Durable,19,1,4500,4500
+LN-CSV-2005,Eshan Malhotra,+919811100205,Delhi,Delhi,110001,Auto Loan,78,3,18000,54000
+LN-CSV-2006,Fatima Sheikh,+919892100206,Pune,Maharashtra,411001,Personal Loan,24,1,8200,8200
+LN-CSV-2007,Gaurav Tiwari,+919829100207,Jaipur,Rajasthan,302001,Tractor Loan,105,4,22000,88000
+LN-CSV-2008,Harini Venkat,+919849100208,Hyderabad,Telangana,500001,Personal Loan,11,1,5200,5200
+LN-CSV-2009,Ishaan Modi,+919825100209,Ahmedabad,Gujarat,380009,MSME Loan,55,2,14500,29000
+LN-CSV-2010,Jaya Krishnan,+919840100210,Chennai,Tamil Nadu,600028,Home Improvement,88,3,16000,48000
+LN-CSV-2005,Eshan Malhotra (Duplicate),+919811100205,Delhi,Delhi,110001,Auto Loan,78,3,18000,54000
+LN-CSV-2011,Karthik Gowda,+919845100211,Bengaluru,Karnataka,560034,Two-Wheeler Loan,44,2,4100,8200
+LN-CSV-2012,Lavanya Rao,+919849100212,Hyderabad,Telangana,500001,Consumer Durable,27,1,3900,3900
+LN-CSV-2013,Manish Kulkarni,+919820100213,Mumbai,Maharashtra,400012,Personal Loan,118,5,12500,62500
+LN-CSV-2014,Nandini Iyer,+919840100214,Chennai,Tamil Nadu,600001,Personal Loan,9,1,5800,5800
+LN-CSV-2015,Omkar Sawant,+919820100215,Mumbai,Maharashtra,400076,Auto Loan,62,3,13500,40500
+LN-CSV-2016,Prachi Agarwal,+919811100216,Delhi,Delhi,110016,Personal Loan,21,1,7100,7100
+LN-CSV-2017,Qasim Ali,+919849100217,Hyderabad,Telangana,500001,MSME Working Capital,95,4,25000,100000
+LN-CSV-2018,Ritu Choudhary,+919829100218,Jaipur,Rajasthan,302001,Two-Wheeler Loan,16,1,3400,3400
+LN-CSV-2019,Siddharth Menon,+919845100219,Bengaluru,Karnataka,560001,Personal Loan,71,3,11000,33000
+LN-CSV-2020,Tanvi Shah,+919825100220,Ahmedabad,Gujarat,380009,Consumer Durable,28,1,4900,4900

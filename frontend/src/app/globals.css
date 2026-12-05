@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf8f5;
+  --foreground: #1c1917;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Ensure Leaflet map tiles and popups render cleanly in warm light theme */
+.leaflet-container {
+  background: #f5f2eb;
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #ffffff;
+  color: #1c1917;
+  border: 1px solid #e7e2d8;
+}

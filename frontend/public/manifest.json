@@ -1,0 +1,16 @@
+{
+  "name": "Recover-IQ | Auditable Debt Collections",
+  "short_name": "Recover-IQ",
+  "description": "Mobile-first, auditable debt collections platform for banks and NBFCs.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
