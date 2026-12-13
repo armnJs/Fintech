@@ -13,7 +13,7 @@ from app.models import (
     SystemConfig,
     User,
 )
-from app.security import encrypt_phone, write_audit_log
+from app.security import encrypt_phone, hash_password, write_audit_log
 from app.services.allocation import pick_best_agent
 from app.services.sentiment import analyze_sentiment
 from app.services.scoring import DEFAULT_WEIGHTS, score_case
@@ -36,10 +36,12 @@ def seed_database(db: Session) -> None:
     db.add(config)
     db.flush()
 
+    default_password_hash = hash_password("RecoverIQ@2026")
     users = [
         User(
             id="usr-agent-1",
             username="arjun.mehta",
+            password_hash=default_password_hash,
             name="Arjun Mehta (Field Officer - Mumbai)",
             role="AGENT",
             pincodes=["400001", "400012", "400050", "400076", "411001"],
@@ -51,6 +53,7 @@ def seed_database(db: Session) -> None:
         User(
             id="usr-agent-2",
             username="priya.nair",
+            password_hash=default_password_hash,
             name="Priya Nair (Field Officer - South/West)",
             role="AGENT",
             pincodes=["560001", "560034", "600001", "600028", "500001"],
@@ -62,6 +65,7 @@ def seed_database(db: Session) -> None:
         User(
             id="usr-agent-3",
             username="rohit.sharma",
+            password_hash=default_password_hash,
             name="Rohit Sharma (Field Officer - North)",
             role="AGENT",
             pincodes=["110001", "110016", "302001", "380009"],
@@ -73,6 +77,7 @@ def seed_database(db: Session) -> None:
         User(
             id="usr-l1-mgr",
             username="kavita.desai",
+            password_hash=default_password_hash,
             name="Kavita Desai (L1 Collections Manager)",
             role="L1_MGR",
             pincodes=[],
@@ -84,6 +89,7 @@ def seed_database(db: Session) -> None:
         User(
             id="usr-l2-mgr",
             username="vikram.iyer",
+            password_hash=default_password_hash,
             name="Vikram Iyer (L2 Regional Head)",
             role="L2_MGR",
             pincodes=[],
@@ -95,6 +101,7 @@ def seed_database(db: Session) -> None:
         User(
             id="usr-exec",
             username="ananya.rao",
+            password_hash=default_password_hash,
             name="Ananya Rao (Chief Risk & Collections Officer)",
             role="EXEC",
             pincodes=[],

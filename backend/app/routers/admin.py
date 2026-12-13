@@ -1,5 +1,6 @@
+import os
 from typing import Optional
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from app.database import Base, get_db
@@ -93,6 +94,11 @@ def demo_reset(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("EXEC")),
 ):
+    if os.getenv("ENV") == "production":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="demo-reset is disabled in production",
+        )
     bind = db.get_bind()
     db.close()
     Base.metadata.drop_all(bind=bind)

@@ -19,6 +19,17 @@ class UserOut(BaseModel):
         from_attributes = True
 
 
+class LoginRequest(BaseModel):
+    email_or_username: str
+    password: str
+
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    user: UserOut
+
+
 class CaseCreate(BaseModel):
     account_no: str
     borrower_name: str

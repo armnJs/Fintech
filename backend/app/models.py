@@ -31,6 +31,7 @@ class User(Base):
 
     id = Column(String(36), primary_key=True, default=new_uuid)
     username = Column(String(64), unique=True, nullable=False)
+    password_hash = Column(String(256), nullable=True)
     name = Column(String(120), nullable=False)
     role = Column(String(16), nullable=False)  # AGENT, L1_MGR, L2_MGR, EXEC
     pincodes = Column(JSON, nullable=False, default=list)

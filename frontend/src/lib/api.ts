@@ -13,7 +13,56 @@ import type {
   User,
 } from "./types";
 
+import { offlineDb } from "./offlineDb";
+
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+const TOKEN_STORAGE_KEY = "recoveriq_token";
+
+export function getStoredToken(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage.getItem(TOKEN_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setStoredToken(token: string | null) {
+  if (typeof window === "undefined") return;
+  try {
+    if (token) {
+      window.localStorage.setItem(TOKEN_STORAGE_KEY, token);
+    } else {
+      window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export interface LoginResponse {
+  access_token: string;
+  token_type: string;
+  user: User;
+}
+
+export async function loginUser(username: string, password: string): Promise<LoginResponse> {
+  const res = await apiFetch<LoginResponse>("/api/auth/login", null, {
+    method: "POST",
+    body: JSON.stringify({ username, password }),
+  });
+  setStoredToken(res.access_token);
+  return res;
+}
+
+export async function logoutUser(): Promise<void> {
+  setStoredToken(null);
+  try {
+    await offlineDb.cachedCases.clear();
+  } catch {
+    // ignore IndexedDB errors
+  }
+}
 
 async function apiFetch<T>(
   path: string,
@@ -21,6 +70,10 @@ async function apiFetch<T>(
   init: RequestInit = {}
 ): Promise<T> {
   const headers = new Headers(init.headers || {});
+  const token = getStoredToken();
+  if (token) {
+    headers.set("Authorization", `Bearer ${token}`);
+  }
   if (user) {
     headers.set("X-User-Id", user.id);
     headers.set("X-User-Role", user.role);

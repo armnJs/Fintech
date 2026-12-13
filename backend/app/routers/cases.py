@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import AuditLog, Case, User
+from app.pipeline.ingest import run_ingestion_pipeline
 from app.routers.serializers import serialize_case_detail, serialize_case_summary
 from app.schemas import CaseDetailOut, CaseSummaryOut, DisputeRequest, ReassignRequest
 from app.security import encrypt_phone, get_current_user, require_roles, write_audit_log
@@ -186,6 +187,21 @@ def get_case_detail(
         .all()
     )
     return serialize_case_detail(case, current_user.role, audits)
+
+
+@router.post("/import")
+async def import_cases_csv(
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_roles("L1_MGR", "L2_MGR", "EXEC")),
+):
+    raw = await file.read()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise HTTPException(status_code=400, detail="CSV file must be UTF-8 encoded")
+    cfg = get_or_create_config(db)
+    return run_ingestion_pipeline(text, db, cfg, actor=current_user)
 
 
 @router.post("/intake/csv")
