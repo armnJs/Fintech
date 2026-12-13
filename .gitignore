@@ -11,8 +11,13 @@ node_modules/
 .next/
 out/
 .env
-.env*.local
+.env.*
+!.env.example
+*.log
 npm-debug.log*
+playwright-report/
+test-results/
+*key.txt
 
 # OS / IDE
 .DS_Store
